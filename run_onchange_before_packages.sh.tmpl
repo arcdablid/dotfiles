@@ -127,12 +127,12 @@ cask {{ . | quote }}
 # Flatpak
 {{- range index .packages.flatpaks $desktop }}
 $(  if [[ -f {{ . }} ]]; then
-    cat {{ . }} | grep '^flatpak' | sort -u
-elif [[ -d {{ . }} ]]; then
-    find {{ . }} -name '*.Brewfile' -exec cat {} \; | grep '^flatpak' | sort -u
-else
-    printf '%s\n' 'flatpak {{ . | quote }}'
-fi )
+        cat {{ . }} | grep '^flatpak' | sort -u
+    elif [[ -d {{ . }} ]]; then
+        find {{ . }} -name '*.Brewfile' -exec cat {} \; | grep '^flatpak' | sort -u
+    else
+        printf '%s\n' 'flatpak {{ . | quote }}'
+    fi )
 {{ end -}}
 
 {{ range .packages.flatpaks.other -}}
