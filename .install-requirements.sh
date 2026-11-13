@@ -90,16 +90,21 @@ function print_char_line {
     printf '\n'
 }
 
+# Usage: flatpak_get_remote_default_branch [--user|--system] <remote-name>
 function flatpak_get_remote_default_branch {
     local config remote
 
     if [[ $# -eq 2 && $1 == --user ]]; then
         config="${XDG_DATA_HOME:-$HOME/.local/share}/flatpak/repo/config"
         remote=$2
+    elif [[ $# -eq 2 && $1 == --system ]]; then
+        config=/var/lib/flatpak/repo/config
+        remote=$2
     elif [[ $# -eq 1 ]]; then
         config=/var/lib/flatpak/repo/config
         remote=$1
     else
+        echo "Invalid arguments!\nUsage: flatpak_get_remote_default_branch [--user|--system] <remote-name>" >&2
         return 2
     fi
 
@@ -142,6 +147,31 @@ function flatpak_get_remote_default_branch {
     ' "$config"
 }
 
+# Usage: ensure_flatpak_remote_exists_stable [user|system] <remote-name> <remote-url>
+function ensure_flatpak_remote_exists_stable {
+    local scope="${1:-system}"
+    shift
+
+    if [[ "$scope" != "user" && "$scope" != "system" ]]; then
+        echo "Error: first argument must be 'user' or 'system', got '$scope'" >&2
+        return 1
+    fi
+
+    local name="$1" url="$2"
+
+    # List remotes for the given scope only, check by exact name
+    if ! flatpak remotes --columns=name,options | grep -F "${scope}" | grep -Fq "${name}" ; then
+        flatpak remote-add --if-not-exists --"${scope}" "${name}" "${url}"
+        echo "Added flatpak remote '${name}' (${scope})"
+    fi
+
+    if ! flatpak_get_remote_default_branch --"${scope}" flathub | grep -Fq stable ; then
+        flatpak remote-modify --"${scope}" --default-branch=stable flathub
+        echo "Flatpak remote '${name}' set to stable"
+    fi
+
+}
+
 # ------------------------------------------------------------------------------
 
 # Check base package managers
@@ -158,18 +188,8 @@ unset required_cmds
 
 # Check flatpaks
 printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - Check Flatpak...\n"
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-
-if flatpak_get_remote_default_branch flathub | grep -Fq stable ; then
-    flatpak remote-modify --system --default-branch=stable flathub
-fi
-
-if flatpak remotes | grep -F flathub | grep -Fq user ; then
-    if flatpak_get_remote_default_branch --user flathub | grep -Fq stable ; then
-        flatpak remote-modify --user --default-branch=stable flathub
-    fi
-fi
-
+ensure_flatpak_remote_exists_stable user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+ensure_flatpak_remote_exists_stable system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak update -y
 
 # Check homebrew
