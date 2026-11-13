@@ -1,4 +1,6 @@
 {{ if eq .chezmoi.os "linux" -}}
+{{ $desktop := env "XDG_CURRENT_DESKTOP" | trim | lower -}}
+
 #!/usr/bin/env bash
 
 #------------------------------------------------------------------------------
@@ -92,8 +94,6 @@ function print_char_line {
 
 # ------------------------------------------------------------------------------
 
-{{- $desktop := output "sh" "-c" "echo ${XDG_CURRENT_DESKTOP:-unknown}" | trim | lower -}}
-
 if ! command -v brew &> /dev/null; then
     printf "[${BWhite}chezmoi${Color_Off}] ${BRed}ERROR${Color_Off} - 'brew' not available!\n"
 else
@@ -125,7 +125,8 @@ cask {{ . | quote }}
 {{ end -}}
 
 # Flatpak
-{{- range index .packages.flatpaks $desktop }}
+
+{{ range index .packages.flatpaks $desktop -}}
 $(  if [[ -f {{ . }} ]]; then
         cat {{ . }} | grep '^flatpak' | sort -u
     elif [[ -d {{ . }} ]]; then
@@ -195,7 +196,7 @@ fi
 
 # ------------------------------------------------------------------------------
 
-{{- if contains "gnome" $desktop }}
+{{ if contains "gnome" $desktop -}}
 echo
 print_char_line '-'
 echo
@@ -297,7 +298,7 @@ EOF
         fi
     fi
 fi
-{{- end }}
+{{ end -}}
 
 # ------------------------------------------------------------------------------
 echo
