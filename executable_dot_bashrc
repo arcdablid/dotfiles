@@ -799,6 +799,8 @@ function copyparty {
 
 if command -v just 2>&1 >/dev/null; then
 
+    printf "[bashrc] Creating just aliases...\n" "${e}"
+
     # Aliases from other user justfiles ala `just --global-justfile`
     declare -a justfiles=(
         "$HOME/.config/just/justfile"
@@ -814,6 +816,34 @@ if command -v just 2>&1 >/dev/null; then
     done
 
     unset justfiles
+fi
+
+# ------------------------------------------------------------------------------
+# aliases from flatpaks
+# ------------------------------------------------------------------------------
+
+if command -v flatpak 2>&1 >/dev/null; then
+
+    function create_flatpak_aliases {
+        # get all apps without header in format: "org.gnome.Logs     Logs"
+        mapfile -t apps < <( flatpak list --app --columns=application,name | tail --lines +1 )
+
+        for app in "${apps[@]}"; do
+            # Trim & reduce whitespace to single space"
+            clean="$( printf '%s\n' "${app}" | sed -re 's/^[[:blank:]]+|[[:blank:]]+$//g' -e 's/[[:blank:]]+/ /g' )"
+            # Split by 1st space & take second part replace spaces with underscores and make all lowercase
+            key="$( printf '%s\n' "${clean}" | cut -d ' ' -f2- | perl -pe 's/ /_/g; $_ = lc($_)' )"
+            # Same split, take 1st part -> App ID e.g. "org.gnome.Logs"
+            value="$( printf '%s\n' "${clean}" | cut -d ' ' -f1 )"
+            alias $key="flatpak run $value"
+        done
+
+        unset apps
+    }
+
+    printf "[bashrc] Creating flatpak aliases...\n" "${e}"
+    create_flatpak_aliases
+
 fi
 
 # ------------------------------------------------------------------------------
