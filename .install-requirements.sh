@@ -174,12 +174,17 @@ function ensure_flatpak_remote_exists_stable {
 
 # ------------------------------------------------------------------------------
 
+echo
+print_char_line '#'
+printf "${On_White}${BBlack}[chezmoi] .install-requirements.sh${Color_Off}${Color_Off}\n"
+echo
+
 # Check base package managers
 declare -a required_cmds=( "flatpak" "brew" )
 fail=false
 for rc in "${required_cmds[@]}"; do
     if ! command -v "${rc}" &> /dev/null ; then
-        printf "[${executor}] ${BRed}ERROR${Color_Off} - Command '${rc}' unavailable!?\n"
+        printf "[${BWhite}chezmoi${Color_Off}] ${BRed}ERROR${Color_Off} - Command '${rc}' unavailable!?\n"
         fail=true
     fi
 done
@@ -201,11 +206,12 @@ brew update --force && brew upgrade -y
 echo && print_char_line '-'
 printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - Checking password managers...\n"
 declare -a password_managers=( "org.keepassxc.KeePassXC" "com.bitwarden.desktop" )
-for pm in "${password_managers[@]}"; do
-    printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - ${pm} -> "
-    if ! flatpak list --app --columns=application | grep -Fq "${pm}" ; then
+
+for index in ${!password_managers[@]}; do
+    printf "[$((index+1))/${#password_managers[@]}] ${password_managers[index]} -> "
+    if ! flatpak list --app --columns=application | grep -Fq "${password_managers[index]}" ; then
         printf "${BYellow}INSTALLING${Color_Off}\n"
-        flatpak install --or-update -y "${pm}"
+        flatpak install --or-update -y "${password_managers[index]}"
     else
         printf "${BGreen}PRESENT${Color_Off}\n"
     fi
@@ -222,4 +228,4 @@ else
     printf "${BGreen}PRESENT${Color_Off}\n"
 fi
 
-echo && print_char_line '='
+echo

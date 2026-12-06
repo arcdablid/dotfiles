@@ -94,12 +94,20 @@ function print_char_line {
 
 # ------------------------------------------------------------------------------
 
+echo
+print_char_line '#'
+printf "${On_White}${BBlack}[chezmoi] run_onchange_before_packages.sh.tmpl${Color_Off}${Color_Off}\n"
+echo
+
 if ! command -v brew &> /dev/null; then
     printf "[${BWhite}chezmoi${Color_Off}] ${BRed}ERROR${Color_Off} - 'brew' not available!\n"
 else
     printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - Update Homebrew...\n"
-    brew update --force
+    brew update --force && brew upgrade -y
 
+    echo
+    print_char_line '-'
+    echo
     printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - Evaluating requirements via brew bundle...\n"
 
     brew bundle --file=/dev/stdin <<EOF
