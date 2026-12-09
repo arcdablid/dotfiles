@@ -24,6 +24,8 @@
     url = "https://raw.githubusercontent.com/po5/thumbfast/refs/heads/master/thumbfast.lua"
     refreshPeriod = "168h"
 
+# Iterate over a list of file links
+# For entry keys remove everything except letters, digits, _, and -
 {{- $items := list "script-opts/uosc-waveform.conf" "scripts/uosc-waveform.lua" "scripts/uosc_waveform/cache.lua" "scripts/uosc_waveform/controller.lua" "scripts/uosc_waveform/ffmpeg.lua" "scripts/uosc_waveform/geometry.lua" "scripts/uosc_waveform/media.lua" "scripts/uosc_waveform/mpv_compat.lua" "scripts/uosc_waveform/options.lua" "scripts/uosc_waveform/overlay.lua" "scripts/uosc_waveform/util.lua" "scripts/uosc_waveform/waveform.lua" "scripts/uosc_waveform/windows_lock.lua" -}}
 {{- range $items }}
 [waveform_seekbar_uosc--{{ . | replaceAllRegex "[^[:alnum:]_-]" "_" }}]
