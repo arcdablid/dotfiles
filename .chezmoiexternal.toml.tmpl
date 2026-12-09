@@ -1,0 +1,41 @@
+[uosc]
+    targetPath = ".config/mpv"
+    type = "archive"
+    url = "https://github.com/tomasklaen/uosc/releases/latest/download/uosc.zip"
+    # stripComponents = 1
+    refreshPeriod = "168h"
+
+[thumbfast]
+    targetPath = ".config/mpv/scripts/thumbfast.lua"
+    type = "file"
+    url = "https://raw.githubusercontent.com/po5/thumbfast/refs/heads/master/thumbfast.lua"
+    refreshPeriod = "168h"
+
+[uosc_flatpak]
+    targetPath = ".var/app/io.mpv.Mpv/config/mpv"
+    type = "archive"
+    url = "https://github.com/tomasklaen/uosc/releases/latest/download/uosc.zip"
+    # stripComponents = 1
+    refreshPeriod = "168h"
+
+[thumbfast_flatpak]
+    targetPath = ".var/app/io.mpv.Mpv/config/mpv/scripts/thumbfast.lua"
+    type = "file"
+    url = "https://raw.githubusercontent.com/po5/thumbfast/refs/heads/master/thumbfast.lua"
+    refreshPeriod = "168h"
+
+{{- $items := list "script-opts/uosc-waveform.conf" "scripts/uosc-waveform.lua" "scripts/uosc_waveform/cache.lua" "scripts/uosc_waveform/controller.lua" "scripts/uosc_waveform/ffmpeg.lua" "scripts/uosc_waveform/geometry.lua" "scripts/uosc_waveform/media.lua" "scripts/uosc_waveform/mpv_compat.lua" "scripts/uosc_waveform/options.lua" "scripts/uosc_waveform/overlay.lua" "scripts/uosc_waveform/util.lua" "scripts/uosc_waveform/waveform.lua" "scripts/uosc_waveform/windows_lock.lua" -}}
+{{- range $items }}
+[waveform_seekbar_uosc--{{ . | replaceAllRegex "[^[:alnum:]_-]" "_" }}]
+    targetPath = ".config/mpv/{{ . }}"
+    type = "file"
+    url = "https://raw.githubusercontent.com/crystalicez/mpv-waveform-seekbar-uosc/refs/heads/main/portable_config/{{ . }}"
+    refreshPeriod = "168h"
+
+[waveform_seekbar_uosc_flatpak--{{ . | replaceAllRegex "[^[:alnum:]_-]" "_" }}]
+    targetPath = ".var/app/io.mpv.Mpv/config/mpv/{{ . }}"
+    type = "file"
+    url = "https://raw.githubusercontent.com/crystalicez/mpv-waveform-seekbar-uosc/refs/heads/main/portable_config/{{ . }}"
+    refreshPeriod = "168h"
+
+{{- end }}
