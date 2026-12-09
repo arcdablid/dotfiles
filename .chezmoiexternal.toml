@@ -24,10 +24,20 @@ type = "file"
 url = "https://raw.githubusercontent.com/po5/thumbfast/refs/heads/master/thumbfast.lua"
 refreshPeriod = "168h"
 
-
 [waveform_seekbar_uosc]
 targetPath = ".config/mpv"
-type = "git-repo"
-url = "https://github.com/crystalicez/mpv-waveform-seekbar-uosc.git"
+type = "archive"
+exact = true
+stripComponents = 1
+url = "https://github.com/crystalicez/mpv-waveform-seekbar-uosc/archive/refs/heads/main.zip"
 refreshPeriod = "168h"
-include = ["*/*.zsh", "*/.version", "*/.revision-hash", "*/portable_config/**"]
+include = ["*/portable_config/**",]
+
+[waveform_seekbar_uosc_flatpak]
+targetPath = ".var/app/io.mpv.Mpv/config/mpv"
+type = "archive"
+exact = true
+stripComponents = 1
+url = "https://github.com/crystalicez/mpv-waveform-seekbar-uosc/archive/refs/heads/main.zip"
+refreshPeriod = "168h"
+include = ["*/portable_config/**",]
