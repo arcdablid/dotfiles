@@ -205,7 +205,7 @@ brew update --force && brew upgrade -y
 # Check password manager(s)
 echo && print_char_line '-'
 printf "[${BWhite}chezmoi${Color_Off}] ${BBlue}INFO${Color_Off} - Checking password managers...\n"
-declare -a password_managers=( "org.keepassxc.KeePassXC" "com.bitwarden.desktop" )
+declare -a password_managers=( "org.keepassxc.KeePassXC" "org.gnome.World.Secrets" "com.bitwarden.desktop" )
 
 for index in ${!password_managers[@]}; do
     printf "[$((index+1))/${#password_managers[@]}] ${password_managers[index]} -> "
