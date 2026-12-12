@@ -118,6 +118,5 @@ yaml_file="$( basename -- "$yaml_file_path" )"
 yaml_file_name="${yaml_file%.*}"
 yaml_file_extension="${yaml_file##*.}"
 
-podman run --rm --interactive --security-opt label=disable \
-    --volume "${PWD}:/pwd" --workdir /pwd quay.io/coreos/butane:release \
-    --pretty --strict "${yaml_file_path}" > "${yaml_file_parent}"/"${yaml_file_name}".json
+podman run --interactive --rm quay.io/coreos/butane:release \
+    --pretty --strict < "${yaml_file_path}" > "${yaml_file_parent}"/"${yaml_file_name}".json
