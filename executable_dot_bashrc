@@ -413,10 +413,9 @@ alias pxkp="px --sort=cpupercent --no-username | fzf --preview='px --color {1}' 
 alias c="clear"
 alias clean="clear"
 
-alias t='tmux new-session -A'
-alias ta='tmux new-session -A'
-alias ts='tmux-select-sessions'
-alias tr='reset; tmux clear-history'
+alias tmxa='tmux new-session -A'
+alias tmxs='tmux-select-sessions'
+alias tmxr='reset; tmux clear-history'
 
 # ------------------------------------------------------------------------------
 
@@ -652,6 +651,16 @@ alias idport='idnic'
 if command -v nmcli 2>&1 >/dev/null; then
     alias nmls="nmcli dev show"
 fi
+
+# ------------------------------------------------------------------------------
+
+# https://mischavandenburg.com/zet/tailscale-on-fedora-atomic-with-podman-quadlet/
+# Tailscale shortcuts
+alias ts='podman exec tailscale tailscale'
+alias ts-status='podman exec tailscale tailscale status'
+alias ts-ip='podman exec tailscale tailscale ip'
+alias ts-exit='podman exec tailscale tailscale set --exit-node'
+alias ts-exit-off='podman exec tailscale tailscale set --exit-node='
 
 # ------------------------------------------------------------------------------
 
